@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Music, PlayCircle, SkipBack, SkipForward, PlusCircle } from 'lucide-react';
@@ -20,6 +20,11 @@ export function Playlist() {
   const [currentSongIndex, setCurrentSongIndex] = useState(0);
   const [newSongTitle, setNewSongTitle] = useState('');
   const [newSongArtist, setNewSongArtist] = useState('');
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
 
   const currentSong = songs[currentSongIndex];
 
@@ -88,7 +93,7 @@ export function Playlist() {
           </div>
         </div>
         <ScrollArea className="flex-grow h-36 pr-4">
-           {songs.length > 0 ? (
+           {isClient && songs.length > 0 ? (
               <ul className="space-y-2">
                 {songs.map((song, index) => (
                   <li 

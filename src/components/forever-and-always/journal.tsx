@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
@@ -25,6 +25,11 @@ export function Journal() {
   const [notes, setNotes] = useLocalStorage<Note[]>('journal-notes', initialNotes);
   const [newNote, setNewNote] = useState("");
   const [author, setAuthor] = useState<'Me' | 'Her'>('Me');
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
 
   const handleSave = () => {
     if (newNote.trim()) {
@@ -75,7 +80,7 @@ export function Journal() {
         </div>
         <ScrollArea className="flex-grow h-48 pr-4">
           <div className="space-y-4">
-            {notes.slice(0, 3).map((note, index) => (
+            {isClient && notes.slice(0, 3).map((note, index) => (
               <div key={index} className="p-3 bg-secondary/50 rounded-lg border border-primary/10">
                 <p className="text-foreground/80">{note.text}</p>
                 <p className="text-xs text-muted-foreground mt-2">{format(new Date(note.date), "MMMM d, yyyy")} - by {note.author}</p>
