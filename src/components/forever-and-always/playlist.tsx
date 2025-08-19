@@ -50,6 +50,14 @@ export function Playlist() {
     setCurrentSongIndex(index);
   };
 
+  const handlePlaySong = () => {
+    if (currentSong) {
+      const searchQuery = encodeURIComponent(`${currentSong.title} ${currentSong.artist}`);
+      const youtubeUrl = `https://www.youtube.com/results?search_query=${searchQuery}`;
+      window.open(youtubeUrl, '_blank');
+    }
+  };
+
   return (
     <Card className="flex flex-col h-full shadow-lg border-primary/10">
       <CardHeader>
@@ -75,7 +83,7 @@ export function Playlist() {
           </div>
           <div className="flex items-center gap-6 text-primary">
             <SkipBack className="w-7 h-7 cursor-pointer hover:text-primary/80" onClick={handlePrevSong} />
-            <PlayCircle className="w-12 h-12 cursor-pointer hover:text-primary/80" />
+            <PlayCircle className="w-12 h-12 cursor-pointer hover:text-primary/80" onClick={handlePlaySong} />
             <SkipForward className="w-7 h-7 cursor-pointer hover:text-primary/80" onClick={handleNextSong} />
           </div>
         </div>
