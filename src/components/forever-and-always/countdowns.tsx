@@ -85,17 +85,19 @@ const CountdownItem = ({ icon, title, date }: CountdownItemProps) => {
 };
 
 export function Countdowns() {
-  const nextAnniversary = new Date();
-  nextAnniversary.setFullYear(nextAnniversary.getFullYear() + 1);
-  nextAnniversary.setMonth(7, 22);
+  const now = new Date();
+  
+  const nextAnniversary = new Date(now.getFullYear(), 4, 24);
+  if (nextAnniversary < now) {
+    nextAnniversary.setFullYear(now.getFullYear() + 1);
+  }
 
-  const nextBirthday = new Date();
-  nextBirthday.setFullYear(nextBirthday.getFullYear() + 1);
-  nextBirthday.setMonth(2, 15);
+  const nextBirthday = new Date(now.getFullYear(), 5, 20);
+  if (nextBirthday < now) {
+    nextBirthday.setFullYear(now.getFullYear() + 1);
+  }
 
-  const nextTrip = new Date();
-  nextTrip.setFullYear(nextAnniversary.getFullYear());
-  nextTrip.setMonth(11, 20);
+  const nextTrip = new Date(2025, 9, 21);
 
   return (
     <section className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
