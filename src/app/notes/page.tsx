@@ -16,10 +16,7 @@ interface Note {
   author: 'Me' | 'Her';
 }
 
-const initialNotes: Note[] = [
-  { text: "Today you made me smile when you sent that funny cat video. It totally made my day.", date: "2024-05-20", author: "Me" },
-  { text: "Remembering our first trip to the beach. I can't wait to go back with you.", date: "2024-05-18", author: "Her" },
-];
+const initialNotes: Note[] = [];
 
 export default function NotesPage() {
   const [notes] = useLocalStorage<Note[]>('journal-notes', initialNotes);
